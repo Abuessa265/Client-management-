@@ -1,0 +1,56 @@
+// ignore_for_file: non_constant_identifier_names
+
+import 'dart:developer';
+import 'dart:io';
+import 'package:dio/dio.dart';
+import 'package:rxdart/rxdart.dart';
+import 'package:thibaudbdx_flutter/features/contact_main/prospect_contact/contact_screen/data/rx_docs/api.dart';
+import 'package:thibaudbdx_flutter/helpers/toast.dart';
+
+import '../../../../../../../networks/rx_base.dart';
+
+final class DocsCreateRx extends RxResponseInt<Map> {
+  String? errorMessage;
+  final api = docsCreateApi.instance;
+
+  DocsCreateRx({required super.empty, required super.dataFetcher});
+
+  ValueStream get getFileData => dataFetcher.stream;
+
+  Future<bool> docCreate({
+    required String customer_id,
+    required List<File>? file,
+  }) async {
+    try {
+      final data = await api.docCreate(
+        customer_id: customer_id,
+        file: file,
+      );
+
+      // ToastUtil.showShortToast("Create docs successful");
+
+      handleSuccessWithReturn(data);
+      return true;
+    } catch (error) {
+      log('Error catch is here : ${error.toString()}');
+      ToastUtil.showShortToast("Error here ");
+      return handleErrorWithReturn(error);
+    }
+  }
+
+  @override
+  handleErrorWithReturn(error) {
+    if (error is DioException) {
+      if (error.response!.statusCode == 400) {
+        errorMessage = error.response!.data['message'];
+      } else if (error.response!.data['code'] == 403) {
+        errorMessage = error.response!.data['message'];
+      } else {
+        errorMessage = error.response!.data['message'];
+      }
+    }
+    // log(error.toString());
+    dataFetcher.sink.addError(error);
+    return false;
+  }
+}

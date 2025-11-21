@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "681918702847",
+    "project_id": "winecrm-bd1d9",
+    "storage_bucket": "winecrm-bd1d9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:681918702847:android:447f4e2f95eae1338218ca",
+        "android_client_info": {
+          "package_name": "com.winecrm.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjGRPXJy_VaJkn8t7LkX4sJsC24NEv-t4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
